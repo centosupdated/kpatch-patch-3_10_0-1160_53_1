@@ -1,17 +1,30 @@
 # Set to 1 if building an empty subscription-only package.
-%define empty_package		1
+%define empty_package		0
 
 #######################################################
 # Only need to update these variables and the changelog
 %define kernel_ver	3.10.0-1160.53.1.el7
 %define kpatch_ver	0.9.2
-%define rpm_ver		0
-%define rpm_rel		0
+%define rpm_ver		1
+%define rpm_rel		1
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
-Source100:		XXX.patch
-#Source101:		YYY.patch
+#
+# https://bugzilla.redhat.com/2034878
+Source100: CVE-2021-4155.patch
+#
+# https://bugzilla.redhat.com/2031986
+Source101: CVE-2021-0920.patch
+#
+# https://bugzilla.redhat.com/2042766
+Source102: CVE-2020-0466.patch
+#
+# https://bugzilla.redhat.com/2044373
+Source103: CVE-2022-0330.patch
+#
+# https://bugzilla.redhat.com/2047616
+Source104: CVE-2022-22942.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -144,5 +157,12 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Fri Feb 11 2022 Joe Lawrence <joe.lawrence@redhat.com> [1-1.el7]
+- kernel: failing usercopy allows for use-after-free exploitation [2047616] {CVE-2022-22942}
+- kernel: possible privileges escalation due to missing TLB flush [2044373] {CVE-2022-0330}
+- kernel: use after free in eventpoll.c may lead to escalation of privilege [2042766] {CVE-2020-0466}
+- kernel: Use After Free in unix_gc() which could result in a local privilege escalation [2031986] {CVE-2021-0920}
+- kernel: xfs: raw block device data leak in XFS_IOC_ALLOCSP IOCTL [2034878] {CVE-2021-4155}
+
 * Mon Jan 03 2022 Joe Lawrence <joe.lawrence@redhat.com> [0-0.el7]
 - An empty patch to subscribe to kpatch stream for kernel-3.10.0-1160.53.1.el7 [2036670]
