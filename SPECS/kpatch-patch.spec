@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.53.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		1
+%define rpm_rel		2
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -25,6 +25,12 @@ Source103: CVE-2022-0330.patch
 #
 # https://bugzilla.redhat.com/2047616
 Source104: CVE-2022-22942.patch
+#
+# https://bugzilla.redhat.com/2033360
+Source105: CVE-2021-4028.patch
+#
+# https://bugzilla.redhat.com/2032491
+Source106: CVE-2021-4083.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -157,6 +163,10 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Thu Mar 24 2022 Joe Lawrence <joe.lawrence@redhat.com> [1-2.el7]
+- kernel: fget: check that the fd still exists after getting a ref to it [2032491] {CVE-2021-4083}
+- kernel: use-after-free in RDMA listen() [2033360] {CVE-2021-4028}
+
 * Fri Feb 11 2022 Joe Lawrence <joe.lawrence@redhat.com> [1-1.el7]
 - kernel: failing usercopy allows for use-after-free exploitation [2047616] {CVE-2022-22942}
 - kernel: possible privileges escalation due to missing TLB flush [2044373] {CVE-2022-0330}
